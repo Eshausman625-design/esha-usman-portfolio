@@ -1076,6 +1076,113 @@ label:focus-within .message-counter{color:#704ab4}
 @media(max-width:600px){#portfolioAssistant{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}.pa-panel{width:min(388px,calc(100vw - 24px));height:min(560px,calc(100dvh - 85px));border-radius:22px}.pa-launch{padding:7px 13px 7px 7px}.pa-messages{padding:12px}.pa-quick{padding-bottom:7px}}
 @media(prefers-reduced-motion:reduce){#portfolioAssistant *,#portfolioAssistant *::before,#portfolioAssistant *::after{animation:none!important;transition:none!important}:is(.work-card,.ai-card,.studio-card,.cell,.capability-card,.pill,.tag,.studio-topic,.flow-node,.studio-flow-item):hover,:is(.work-card,.cell,.capability-card,.studio-card,.flow-node):hover :is(.go,.step,.tag,.studio-topic,.node-icon,.ic),.wa-contact:hover .wa-icon{transform:none!important}}
 
+/* Three section-specific visual systems: roadmap, principles and illustrated notes. */
+/* PROJECT ROADMAP — two connected stages, one cohesive surface. */
+#skills .project-roadmap{position:relative;isolation:isolate;display:grid;gap:0;margin:22px 0 0;padding:clamp(20px,3vw,36px);border-radius:28px;border:1px solid #ded0ec;background:radial-gradient(ellipse at 100% 0%,#e9dcf9 0,transparent 46%),linear-gradient(135deg,#fff 5%,#f7f1fc 100%);box-shadow:0 18px 45px -30px #8260ab65;overflow:hidden}
+#skills .road-lane{--road-accent:#9369ce;--road-soft:#f0e7fc;display:grid;grid-template-columns:minmax(115px, .72fr) minmax(0,4.3fr);align-items:stretch;gap:clamp(16px,2.5vw,35px);position:relative}
+#skills .road-lane+.road-lane{--road-accent:#a66f99;--road-soft:#f8eaf3;border-top:1px solid #dfd3eb;margin-top:22px;padding-top:22px}
+.road-label{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:9px;min-width:0;border-right:1px solid #ded0e9;padding-right:18px}
+.road-label .lane-mark{display:grid;place-items:center;width:41px;height:41px;border-radius:14px;color:var(--road-accent);background:#fff;border:1px solid #e5d8ee;font-size:22px;box-shadow:0 4px 12px -9px #7856a6}
+.road-label h4{font-size:clamp(15px,1.35vw,20px);font-weight:700;color:#59416e;letter-spacing:-.035em;line-height:1.25;margin:0}
+.road-stages{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:0;margin:0;position:relative;min-width:0}
+.road-lane+.road-lane .road-stages{grid-template-columns:repeat(3,minmax(0,1fr))}
+.road-stage{position:relative;min-width:0;padding:0 14px 13px 0;transition:background .35s;isolation:isolate}
+.road-stage:last-child{padding-right:0}
+.road-stage .road-node-row{height:58px;display:flex;align-items:center;position:relative;margin-bottom:13px}
+.road-stage:not(:last-child) .road-node-row::before{content:"";position:absolute;left:36px;right:-14px;top:28px;height:2px;background:linear-gradient(90deg,var(--road-accent),#dfd0ee);opacity:.7;z-index:-1}
+.road-stage:not(:last-child) .road-node-row::after{content:"";position:absolute;left:56px;right:-14px;top:27px;height:4px;background:linear-gradient(90deg,transparent,#fff,transparent);background-size:60px 100%;background-repeat:no-repeat;background-position:-65px 0;opacity:0;z-index:-1}
+.road-stage .road-node{position:relative;display:grid;place-items:center;width:56px;height:56px;border:1px solid #d9c8ec;flex:0 0 56px;border-radius:19px;font-size:25px;color:var(--road-accent);background:linear-gradient(145deg,#fff,var(--road-soft));box-shadow:0 8px 17px -13px #7a58a9;transition:transform .4s var(--ease),background .4s,color .3s,box-shadow .4s}
+.road-stage .road-num{position:absolute;right:-5px;top:-5px;border:2px solid #fff;border-radius:100px;min-width:25px;height:25px;display:grid;place-items:center;padding:0 4px;background:var(--road-accent);font:700 10px/1 Inter,system-ui,sans-serif;color:white;box-shadow:0 3px 9px -5px #8150a9}
+.road-stage h4{font-size:clamp(14px,1.3vw,17px);font-weight:700;letter-spacing:-.025em;color:#392b4a;margin:0 0 7px;line-height:1.35;transition:color .3s}
+.road-stage p{color:#6c6079;font-size:13px;line-height:1.65;margin:0;max-width:235px}
+.road-stage:hover .road-node{transform:translateY(-5px) rotate(-5deg);background:var(--road-accent);color:white;box-shadow:0 11px 20px -9px #8c69b7a0}
+.road-stage:hover h4{color:var(--road-accent)}
+.road-stage.is-visible:not(:last-child) .road-node-row::after{opacity:.95;animation:road-light 4.5s ease-in-out calc(var(--stage-index,0)*.18s) 2}
+@keyframes road-light{0%{background-position:-65px 0}65%,100%{background-position:calc(100% + 65px) 0}}
+/* PRINCIPLES — one featured portrait of the working philosophy + a shared editorial panel. */
+#about .about-principles #values{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:15px;border:0;margin:0;padding:0;align-items:stretch}
+#about .about-principles .principle-feature{position:relative;isolation:isolate;min-width:0;min-height:250px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;overflow:hidden;padding:25px 27px;border:1px solid #d8c1ed;border-radius:26px;background:linear-gradient(145deg,#ece0fb,#e5d4f7 53%,#f7edff);box-shadow:0 13px 35px -25px #8657bd80;transition:box-shadow .4s}
+#about .about-principles .principle-feature::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 75% 22%,#fff9,transparent 47%),linear-gradient(125deg,transparent 48%,#fff5 48.2%,transparent 48.5%);opacity:.85;pointer-events:none}
+.principle-feature .principle-focus{position:relative;display:grid;place-items:center;width:100%;height:132px;margin:0 0 13px;isolation:isolate;transform:translateY(-6px)}
+.principle-focus .focus-orbit{position:absolute;width:122px;height:122px;border:1px solid #b598d8;border-radius:50%;background:radial-gradient(circle,#fff6,transparent 70%);transition:transform .65s var(--ease)}
+.principle-focus .focus-orbit:nth-child(2){width:91px;height:91px;border-style:dashed;border-color:#9f7ec7;transform:rotate(12deg)}
+.principle-focus .focus-orbit:nth-child(3){width:59px;height:59px;border:0;background:linear-gradient(135deg,#bba0e7,#9470cf);box-shadow:0 8px 18px -9px #7f54b9;color:#fff;display:grid;place-items:center;font-size:29px;font-weight:650}
+.principle-focus .focus-dot{position:absolute;top:7px;left:50%;width:11px;height:11px;border-radius:50%;background:#a47ad6;border:2px solid white;transform-origin:50% 59px;box-shadow:0 2px 7px #9470cb77}
+.principle-feature.is-visible .focus-dot{animation:focus-orbit 7s linear 2}
+@keyframes focus-orbit{to{transform:rotate(360deg)}}
+.principle-feature:hover .focus-orbit:first-child{transform:scale(1.13)}
+.principle-feature:hover .focus-orbit:nth-child(2){transform:rotate(120deg) scale(1.07)}
+#about .about-principles .principle-feature h4{font-size:25px;line-height:1.15;color:#5c3d8c;letter-spacing:-.045em;margin:0 0 8px;font-weight:720}
+#about .about-principles .principle-feature p{font-size:14px;line-height:1.65;color:#59486e;margin:0;max-width:260px}
+.principle-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:9px 16px;border:1px solid #e3d6ef;border-radius:26px;background:linear-gradient(160deg,#fff 30%,#f8f1fc);box-shadow:0 12px 30px -25px #8460a76b;overflow:hidden;min-width:0}
+.principle-item{display:grid;grid-template-columns:40px minmax(0,1fr);gap:13px;align-content:center;align-items:start;position:relative;padding:21px 18px;min-width:0;transition:background .35s}
+.principle-item:nth-child(odd){border-right:1px solid #eadef0}
+.principle-item:nth-child(-n+2){border-bottom:1px solid #eadef0}
+.principle-item .principle-icon{width:40px;height:40px;display:grid;place-items:center;background:var(--p-bg,#f1e6fc);color:var(--p-fg,#9062c6);font-size:22px;border-radius:14px;border:1px solid #ffffffc9;box-shadow:0 4px 11px -7px #9573be;transition:transform .45s var(--ease),border-radius .45s}
+.principle-item:nth-child(2){--p-bg:#f8e7ed;--p-fg:#b07195}.principle-item:nth-child(3){--p-bg:#e7f3eb;--p-fg:#619b75}.principle-item:nth-child(4){--p-bg:#eae6fa;--p-fg:#8874c2}
+.principle-item h4{font-size:17px;letter-spacing:-.035em;font-weight:700;color:#4f3b63;margin:0 0 5px;line-height:1.25}
+.principle-item p{font-size:13px;line-height:1.62;color:#746781;margin:0}
+.principle-item:hover{background:#fff8}.principle-item:hover .principle-icon{transform:translateY(-4px) rotate(-9deg);border-radius:50%}
+/* STUDIO NOTES — illustrated editorial cards with original miniature visual examples. */
+#insights .studio-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#insights .studio-card{--ink:#9269c6;--art-bg:#f0e5fd;--art-end:#e0c9f6;--art-pale:#f9f4ff;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.23fr);min-height:222px;gap:0;padding:0;border-radius:25px;background:linear-gradient(135deg,#fff,#fcf9ff 100%);border:1px solid #e4d9ef;box-shadow:0 15px 32px -25px #70539270;overflow:hidden;align-items:stretch;transition:transform .45s var(--ease),box-shadow .4s,border-color .3s}
+#insights .studio-card[data-topic="planning"]{--ink:#b8789d;--art-bg:#fae8ef;--art-end:#efd0e1;--art-pale:#fff7fa}
+#insights .studio-card[data-topic="development"]{--ink:#659b82;--art-bg:#e7f3ec;--art-end:#cfe9db;--art-pale:#f5fcf7}
+#insights .studio-card:hover{transform:translateY(-5px);border-color:var(--ink);box-shadow:0 22px 44px -25px #8768ac78}
+#insights .studio-card::before{display:none}
+.studio-card-copy{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:25px 21px;gap:0}
+#insights .studio-card .studio-topic{display:inline-flex;align-items:center;gap:6px;margin:0 0 12px;color:color-mix(in srgb,var(--ink) 75%,#593c70);background:var(--art-pale);border:1px solid color-mix(in srgb,var(--ink) 24%,#fff);border-radius:100px;font-size:10px;padding:5px 10px;line-height:1.35;transition:transform .35s,background .35s}
+#insights .studio-topic::before{content:"";width:6px;height:6px;background:var(--ink);border-radius:50%}
+#insights .studio-card h3{font-size:clamp(16px,1.4vw,20px);line-height:1.24;letter-spacing:-.035em;margin:0 0 9px;color:#433351;font-weight:710}
+#insights .studio-card p{font-size:13px;line-height:1.68;color:#6e627c;margin:0}
+#insights .studio-card:hover h3{color:color-mix(in srgb,var(--ink) 70%,#54396c)}
+.studio-art{position:relative;isolation:isolate;display:grid;place-items:center;min-width:0;min-height:100%;overflow:hidden;background:radial-gradient(ellipse at 14% 8%,#ffffffc4,transparent 45%),linear-gradient(145deg,var(--art-bg),var(--art-end));border-right:1px solid #ffffffd9;perspective:450px}
+.studio-art::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(circle,currentColor 0.7px,transparent .9px);background-size:13px 13px;color:var(--ink);opacity:.17;mask-image:linear-gradient(135deg,#000,transparent 90%);pointer-events:none}
+.studio-art::after{content:"";position:absolute;width:160px;height:160px;right:-76px;bottom:-68px;border-radius:50%;border:1px solid #fff8;box-shadow:0 0 0 20px #fff3,0 0 0 44px #fff2;z-index:-1}
+.art-scene{position:relative;width:min(90%,185px);height:155px;display:grid;place-items:center;transform:rotate(-4deg);transition:transform .65s var(--ease)}
+.studio-card:hover .art-scene{transform:rotate(0) scale(1.055)}
+.art-window{position:absolute;width:79%;height:111px;left:6%;top:12px;border:1px solid #fffffffa;border-radius:12px;background:#ffffffeb;box-shadow:0 11px 24px -9px color-mix(in srgb,var(--ink) 52%,transparent);overflow:hidden;padding:9px;transition:transform .5s var(--ease)}
+.art-window .art-top{display:flex;gap:3px;align-items:center;margin-bottom:9px;height:6px}
+.art-top i{width:4px;height:4px;background:var(--ink);opacity:.6;border-radius:50%}
+.art-window .art-top::after{content:"";height:3px;width:25%;border-radius:4px;background:var(--art-end);margin-left:auto}
+.art-lines{display:grid;gap:5px;min-width:0}.art-lines i{height:4px;border-radius:10px;background:var(--art-end);width:100%;display:block}.art-lines i:nth-child(2){width:72%}.art-lines i:nth-child(3){width:86%}
+.art-block{display:block;border-radius:5px;background:linear-gradient(140deg,var(--art-bg),var(--art-end));border:1px solid #ffffffb0}
+.art-cta{display:block;height:11px;width:45%;border-radius:50px;background:var(--ink);opacity:.9;margin-top:9px;position:relative;overflow:hidden}
+.art-cta::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fff9,transparent);transform:translateX(-110%)}
+.studio-card:hover .art-cta::after,.studio-card.is-visible .art-cta::after{animation:art-swipe 2.8s ease 1}
+@keyframes art-swipe{50%,100%{transform:translateX(110%)}}
+.art-web-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:8px;align-items:center}.art-web-hero .art-block{height:47px}
+.art-phone{position:absolute;right:4%;bottom:3px;min-width:38px;width:29%;height:95px;padding:7px 5px;border:2px solid white;border-radius:12px;background:#fffbff;box-shadow:0 9px 17px -9px var(--ink);transform:rotate(9deg);transition:transform .5s var(--ease)}
+.art-phone .art-block{height:29px;margin:6px 0}.art-phone .art-lines{gap:4px}.art-phone .art-lines i{height:3px}.art-phone .art-cta{height:7px;width:80%;margin-top:6px}
+.studio-card:hover .art-phone{transform:rotate(1deg) translateY(-8px)}
+.art-check{position:absolute;width:28px;height:28px;right:4%;top:1%;display:grid;place-items:center;border-radius:10px;background:#fff;color:var(--ink);font-weight:800;font-size:16px;box-shadow:0 6px 14px -8px var(--ink);transform:rotate(9deg);transition:transform .5s var(--ease)}
+.studio-card:hover .art-check{transform:rotate(0) translateY(-6px) scale(1.12)}
+.art-plan .art-window{left:14%;top:12px;width:72%;height:130px;transform:rotate(5deg)}
+.art-plan .plan-row{display:flex;align-items:center;gap:7px;margin-bottom:9px}.plan-row b{display:grid;place-items:center;width:12px;height:12px;flex:0 0 12px;border:1px solid var(--art-end);border-radius:4px;font-size:9px;color:var(--ink);background:var(--art-pale)}.plan-row .art-lines{flex:1;gap:3px}.plan-row .art-lines i{height:3px}.plan-row .art-lines i:first-child{background:color-mix(in srgb,var(--ink) 50%,#fff)}
+.art-plan .plan-tab{position:absolute;height:29px;width:47px;left:3%;bottom:11px;border-radius:8px;display:grid;place-items:center;background:var(--ink);color:#fff;font-size:20px;box-shadow:0 6px 15px -8px var(--ink);transform:rotate(-11deg);transition:transform .5s var(--ease)}
+.studio-card:hover .art-plan .plan-tab{transform:rotate(0) translateY(-8px)}
+.art-code .art-window{width:88%;left:3%;height:117px;top:18px;background:#f8fffb;border:1px solid #fff}
+.art-code .code-symbol{font:700 13px/1.1 ui-monospace,monospace;color:var(--ink);display:block;margin-bottom:6px}
+.code-row{display:flex;gap:3px;margin:5px 0;align-items:center}.code-row i{height:4px;background:#a0c7b3;border-radius:4px;width:22%}.code-row i:nth-child(2){width:35%;background:#c1dfcc}.code-row i:nth-child(3){width:15%;background:#deb7cc}.code-row:nth-of-type(even){margin-left:11px}.code-row:nth-of-type(3) i:first-child{width:36%}
+.art-code .code-tag{position:absolute;right:-1%;bottom:3px;width:60px;height:36px;background:linear-gradient(130deg,#78af92,#589675);border-radius:11px;border:1px solid #fff9;color:white;display:grid;place-items:center;font:700 15px/1 ui-monospace,monospace;box-shadow:0 9px 17px -8px #478068;transform:rotate(7deg);transition:transform .45s var(--ease)}
+.studio-card:hover .code-tag{transform:translateY(-7px) rotate(0)}
+.art-bridge .art-window{width:54%;height:97px;left:1%;top:15px;transform:rotate(-7deg)}.art-bridge .art-window:last-of-type{left:auto;right:1%;top:41px;transform:rotate(7deg)}
+.art-bridge .art-block{height:30px;margin:5px 0}.art-bridge .art-lines{gap:4px}.art-bridge .art-lines i{height:3px}
+.art-bridge .bridge-link{position:absolute;left:36%;top:51%;height:32px;width:32px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:#fff;font-size:18px;z-index:3;border:2px solid #fff;box-shadow:0 6px 15px -8px var(--ink);transition:transform .45s var(--ease)}
+.studio-card:hover .art-bridge .art-window:first-child{transform:translateX(-3px) rotate(0)}.studio-card:hover .art-bridge .art-window:last-of-type{transform:translateX(3px) rotate(0)}.studio-card:hover .bridge-link{transform:rotate(180deg)}
+.art-content .art-window{width:60%;height:108px;left:12%;top:11px;transform:rotate(-10deg)}.art-content .art-window:nth-child(2){left:25%;top:28px;transform:rotate(7deg)}.art-content .art-window:nth-child(3){left:15%;top:40px;transform:rotate(-2deg)}.art-content .art-block{height:33px;margin-bottom:8px}.art-content .art-lines{gap:5px}
+.studio-card:hover .art-content .art-window:first-child{transform:translate(-10px,-9px) rotate(-16deg)}.studio-card:hover .art-content .art-window:nth-child(2){transform:translate(11px,-7px) rotate(13deg)}.studio-card:hover .art-content .art-window:nth-child(3){transform:translateY(5px) rotate(0)}
+.art-landing .art-window{width:91%;left:4%;height:126px;top:12px;transform:rotate(3deg)}.art-landing .art-web-hero{gap:9px}.art-landing .art-web-hero .art-block{height:44px}.art-landing .art-blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:9px}.art-landing .art-blocks i{height:23px}.art-landing .art-cta{width:70%;height:9px}
+.art-landing .art-pointer{position:absolute;left:27%;top:62%;color:var(--ink);font-size:24px;font-weight:800;text-shadow:1px 1px 0 white;transform:rotate(-16deg);transition:transform .5s var(--ease)}
+.studio-card.is-visible .art-pointer{animation:art-point 2.8s var(--ease) 1}.studio-card:hover .art-pointer{transform:translate(5px,-9px) rotate(-10deg) scale(1.12)}
+@keyframes art-point{0%{transform:translate(13px,12px) rotate(-16deg);opacity:.3}40%{transform:translate(3px,-7px) rotate(-16deg)}60%{transform:translate(3px,-7px) scale(.88) rotate(-16deg)}100%{transform:rotate(-16deg);opacity:1}}
+@media(max-width:1000px){#skills .road-lane{grid-template-columns:113px minmax(0,1fr);gap:17px}.road-stage{padding-right:10px}.road-stage:not(:last-child) .road-node-row::before,.road-stage:not(:last-child) .road-node-row::after{right:-10px}.road-stage p{font-size:12px}.principle-panel{padding:6px 10px}.principle-item{padding:16px 12px;gap:9px}.studio-card-copy{padding:20px 16px}}
+@media(max-width:800px){#skills .road-lane{grid-template-columns:1fr;gap:16px}.road-label{flex-direction:row;align-items:center;justify-content:flex-start;border:0;padding:0}.road-label .lane-mark{height:32px;width:32px;border-radius:11px;font-size:17px}.road-stages{padding-left:0}.road-stage p{font-size:13px}.principle-item{grid-template-columns:32px minmax(0,1fr)}.principle-item .principle-icon{width:32px;height:32px;font-size:18px}.principle-item h4{font-size:15px}#insights .studio-card-grid{grid-template-columns:1fr}#insights .studio-card{grid-template-columns:minmax(0,.85fr) minmax(0,1.45fr);min-height:185px}.studio-card-copy{padding:25px}.art-scene{width:min(90%,210px)}}
+@media(max-width:590px){#skills .project-roadmap{padding:20px;border-radius:22px}#skills .road-lane{gap:16px}.road-stages,.road-lane+.road-lane .road-stages{display:flex;flex-direction:column;gap:0}.road-stage{display:grid;grid-template-columns:47px minmax(0,1fr);column-gap:16px;padding:0 0 20px;align-items:start}.road-stage:last-child{padding-bottom:0}.road-stage .road-node-row{grid-row:1/3;height:46px;margin:0}.road-stage .road-node{width:44px;height:44px;flex-basis:44px;border-radius:15px;font-size:21px}.road-stage .road-num{height:23px;min-width:23px;font-size:9px}.road-stage h4{margin:1px 0 5px;font-size:16px}.road-stage p{font-size:13px;max-width:none}.road-stage:not(:last-child) .road-node-row::before{left:21px;right:auto;top:40px;width:2px;height:calc(100% + 22px);background:linear-gradient(180deg,var(--road-accent),#ded1ec)}.road-stage:not(:last-child) .road-node-row::after{display:none}.road-label h4{font-size:16px}#about .about-principles #values{grid-template-columns:minmax(0,1fr);gap:12px}#about .about-principles .principle-feature{min-height:190px;padding:23px;display:grid;grid-template-columns:1fr minmax(0,.85fr);align-content:center;align-items:center;gap:16px}.principle-feature .principle-focus{grid-column:2;grid-row:1;margin:0;height:128px}.principle-feature .principle-feature-copy{grid-column:1;grid-row:1}.principle-panel{padding:5px 8px;border-radius:22px}.principle-item{grid-template-columns:1fr;gap:9px;padding:16px 12px}.principle-item h4{font-size:16px}.principle-item p{font-size:12px}#insights .studio-card{grid-template-columns:minmax(0,1fr);min-height:0;border-radius:22px}.studio-art{min-height:177px;height:177px;border-right:0;border-bottom:1px solid #fff}.studio-card-copy{padding:20px}.art-scene{width:190px}#insights .studio-card h3{font-size:19px}#insights .studio-card p{font-size:13px}#insights .studio-card-grid{gap:14px}}
+@media(prefers-reduced-motion:reduce){.project-roadmap *,.project-roadmap *::before,.project-roadmap *::after,#about .principle-feature *,#about .principle-panel *,#insights .studio-card *,#insights .studio-card *::before,#insights .studio-card *::after{animation:none!important;transition:none!important}.road-stage:hover .road-node,.principle-item:hover .principle-icon,.studio-card:hover .art-scene{transform:none!important}}
+
+@media(max-width:590px){.road-stage:not(:last-child)::before{content:"";position:absolute;left:21px;top:40px;bottom:-6px;width:2px;background:linear-gradient(180deg,var(--road-accent),#ded1ec);z-index:-1}.road-stage:not(:last-child) .road-node-row::before{display:none}}
+
 </style>
 <meta name="portfolio-assistant-endpoint" content="https://esha-portfolio-assistant.eshausman625.workers.dev/assistant">
 </head>
@@ -1287,7 +1394,7 @@ label:focus-within .message-counter{color:#704ab4}
       </div>
       <div id="skillsGrid"></div>
       <h3 class="sub reveal">How a project comes together</h3>
-      <ol class="grid-cells process" id="processGrid"></ol>
+      <div class="project-roadmap" id="processGrid"></div>
     </div>
   </section>
 
@@ -1383,34 +1490,28 @@ label:focus-within .message-counter{color:#704ab4}
         </article>
         <div class="studio-card-grid">
           <article class="studio-card" data-topic="design">
-            <div class="studio-card-top"><span class="studio-icon studio-design" aria-hidden="true">✧</span><span class="studio-topic">Design</span></div>
-            <h3>Make business websites easy to use</h3>
-            <p>Give each page a clear purpose. Use labels your audience recognizes, make the primary action easy to find, and check that the page works on a small screen.</p>
+            <div class="studio-art" aria-hidden="true"><div class="art-scene art-web"><div class="art-window"><div class="art-top"><i></i><i></i><i></i></div><div class="art-web-hero"><div><span class="art-lines"><i></i><i></i><i></i></span><span class="art-cta"></span></div><span class="art-block"></span></div></div><div class="art-phone"><span class="art-lines"><i></i><i></i><i></i></span><span class="art-block"></span><span class="art-lines"><i></i><i></i><i></i></span><span class="art-cta"></span></div><span class="art-check">✓</span></div></div>
+            <div class="studio-card-copy"><span class="studio-topic">Design</span><h3>Make business websites easy to use</h3><p>Give each page a clear purpose. Use labels your audience recognizes, make the primary action easy to find, and check that the page works on a small screen.</p></div>
           </article>
           <article class="studio-card" data-topic="planning">
-            <div class="studio-card-top"><span class="studio-icon studio-planning" aria-hidden="true">≡</span><span class="studio-topic">Planning</span></div>
-            <h3>Plan before you design</h3>
-            <p>Write down the business goal, the audience and the action each page should support. Then map the pages and content before choosing a visual style.</p>
+            <div class="studio-art" aria-hidden="true"><div class="art-scene art-plan"><div class="art-window"><div class="art-top"><i></i><i></i><i></i></div><div class="plan-row"><b>✓</b><span class="art-lines"><i></i><i></i><i></i></span></div><div class="plan-row"><b>✓</b><span class="art-lines"><i></i><i></i><i></i></span></div><div class="plan-row"><b></b><span class="art-lines"><i></i><i></i><i></i></span></div><div class="plan-row"><b></b><span class="art-lines"><i></i><i></i><i></i></span></div></div><span class="plan-tab">≡</span></div></div>
+            <div class="studio-card-copy"><span class="studio-topic">Planning</span><h3>Plan before you design</h3><p>Write down the business goal, the audience and the action each page should support. Then map the pages and content before choosing a visual style.</p></div>
           </article>
           <article class="studio-card" data-topic="development">
-            <div class="studio-card-top"><span class="studio-icon studio-development" aria-hidden="true">&lt;/&gt;</span><span class="studio-topic">Development</span></div>
-            <h3>PHP development essentials</h3>
-            <p>Start by identifying which features need server-side logic, such as forms or data-driven pages. Agree on hosting, maintenance and who will update the site after launch.</p>
+            <div class="studio-art" aria-hidden="true"><div class="art-scene art-code"><div class="art-window"><div class="art-top"><i></i><i></i><i></i></div><span class="code-symbol">&lt;?php</span><div class="code-row"><i></i><i></i><i></i></div><div class="code-row"><i></i><i></i><i></i></div><div class="code-row"><i></i><i></i><i></i></div><div class="code-row"><i></i><i></i><i></i></div><div class="code-row"><i></i><i></i><i></i></div></div><span class="code-tag">&lt;/&gt;</span></div></div>
+            <div class="studio-card-copy"><span class="studio-topic">Development</span><h3>PHP development essentials</h3><p>Start by identifying which features need server-side logic, such as forms or data-driven pages. Agree on hosting, maintenance and who will update the site after launch.</p></div>
           </article>
           <article class="studio-card" data-topic="design">
-            <div class="studio-card-top"><span class="studio-icon studio-design" aria-hidden="true">◇</span><span class="studio-topic">Design</span></div>
-            <h3>Connect design and development</h3>
-            <p>Design clarifies what a visitor sees and does. Development makes those interactions work, including the mobile layout, empty states and form feedback.</p>
+            <div class="studio-art" aria-hidden="true"><div class="art-scene art-bridge"><div class="art-window"><div class="art-top"><i></i><i></i><i></i></div><span class="art-block"></span><span class="art-lines"><i></i><i></i><i></i></span></div><div class="art-window"><div class="art-top"><i></i><i></i><i></i></div><span class="code-symbol" style="font:700 13px ui-monospace,monospace;color:var(--ink)">&lt;/&gt;</span><span class="art-lines"><i></i><i></i><i></i></span><span class="art-lines"><i></i><i></i><i></i></span></div><span class="bridge-link">↔</span></div></div>
+            <div class="studio-card-copy"><span class="studio-topic">Design</span><h3>Connect design and development</h3><p>Design clarifies what a visitor sees and does. Development makes those interactions work, including the mobile layout, empty states and form feedback.</p></div>
           </article>
           <article class="studio-card" data-topic="planning">
-            <div class="studio-card-top"><span class="studio-icon studio-planning" aria-hidden="true">▤</span><span class="studio-topic">Planning</span></div>
-            <h3>Prepare website content</h3>
-            <p>Gather your services, contact details, project examples and approved visuals. Decide what each page needs to communicate, then draft the copy in that order.</p>
+            <div class="studio-art" aria-hidden="true"><div class="art-scene art-content"><div class="art-window"><div class="art-top"><i></i><i></i><i></i></div><span class="art-lines"><i></i><i></i><i></i></span></div><div class="art-window"><div class="art-top"><i></i><i></i><i></i></div><span class="art-block"></span><span class="art-lines"><i></i><i></i><i></i></span></div><div class="art-window"><div class="art-top"><i></i><i></i><i></i></div><span class="art-block"></span><span class="art-lines"><i></i><i></i><i></i></span></div></div></div>
+            <div class="studio-card-copy"><span class="studio-topic">Planning</span><h3>Prepare website content</h3><p>Gather your services, contact details, project examples and approved visuals. Decide what each page needs to communicate, then draft the copy in that order.</p></div>
           </article>
           <article class="studio-card" data-topic="design">
-            <div class="studio-card-top"><span class="studio-icon studio-design" aria-hidden="true">↗</span><span class="studio-topic">Design</span></div>
-            <h3>Build a stronger landing page</h3>
-            <p>Explain the offer, show relevant proof, answer the most important questions and give the visitor a clear next step.</p>
+            <div class="studio-art" aria-hidden="true"><div class="art-scene art-landing"><div class="art-window"><div class="art-top"><i></i><i></i><i></i></div><div class="art-web-hero"><div><span class="art-lines"><i></i><i></i><i></i></span><span class="art-cta"></span></div><span class="art-block"></span></div><div class="art-blocks"><span class="art-block"></span><span class="art-block"></span><span class="art-block"></span></div></div><span class="art-pointer">↖</span></div></div>
+            <div class="studio-card-copy"><span class="studio-topic">Design</span><h3>Build a stronger landing page</h3><p>Explain the offer, show relevant proof, answer the most important questions and give the visitor a clear next step.</p></div>
           </article>
         </div>
       </div>
@@ -1750,12 +1851,18 @@ document.getElementById("skillsGrid").innerHTML=SKILL_GROUPS.map(function(g){
     }).join("")
     +'</div></div>';
 }).join("");
-document.getElementById("processGrid").innerHTML=PROCESS.map(function(p){
-  return '<li class="cell reveal"><span class="step">'+p.step+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.text)+'</p></li>';
-}).join("")+'<li class="cell empty" aria-hidden="true"></li>';
-document.getElementById("values").innerHTML=VALUES.map(function(v){
-  return '<div class="value"><b>'+esc(v.title)+'</b><span>'+esc(v.text)+'</span></div>';
-}).join("");
+var ROAD_ICONS=['◎','▤','▦','✧','&lt;/&gt;','✓','↗'];
+function roadmapLane(title,mark,from,to){
+  return '<div class="road-lane"><div class="road-label"><span class="lane-mark" aria-hidden="true">'+mark+'</span><h4>'+title+'</h4></div><ol class="road-stages" start="'+(from+1)+'">'+PROCESS.slice(from,to).map(function(p,i){
+    return '<li class="road-stage" style="--stage-index:'+i+'"><div class="road-node-row" aria-hidden="true"><span class="road-node">'+ROAD_ICONS[from+i]+'<span class="road-num">'+p.step+'</span></span></div><h4>'+esc(p.title)+'</h4><p>'+esc(p.text)+'</p></li>';
+  }).join('')+'</ol></div>';
+}
+document.getElementById("processGrid").innerHTML=roadmapLane('Strategy &amp; design','✧',0,4)+roadmapLane('Build &amp; launch','↗',4,7);
+var principleIcons=['↖','◇','↗','∞'];
+var firstPrinciple=VALUES[0];
+document.getElementById("values").innerHTML='<div class="principle-feature"><div class="principle-focus" aria-hidden="true"><span class="focus-orbit"></span><span class="focus-orbit"></span><span class="focus-orbit">✧</span><i class="focus-dot"></i></div><div class="principle-feature-copy"><h4>'+esc(firstPrinciple.title)+'</h4><p>'+esc(firstPrinciple.text)+'</p></div></div><div class="principle-panel">'+VALUES.slice(1).map(function(v,i){
+  return '<div class="principle-item"><span class="principle-icon" aria-hidden="true">'+principleIcons[i]+'</span><div><h4>'+esc(v.title)+'</h4><p>'+esc(v.text)+'</p></div></div>';
+}).join("")+'</div>';
 
 /* Q&A accordions */
 function qaHTML(list){
@@ -1890,7 +1997,7 @@ document.getElementById("enquiryForm").addEventListener("submit",function(e){
   }
   /* Entrance animation for individual headings, copy, cards, icons and blocks. */
   if(!reduced&&'IntersectionObserver' in window){
-    var units=[...document.querySelectorAll('main section .sec-head > .mono,main section .sec-head h2,main section .sec-head .aside,.filter-row,.work-card,.ux-slider,.ux-chips,.ai-card,.acc-item,.skill-group>h3,.grid-cells .cell,h3.sub,.about-profile,.about-story,.about-principles>h3,.value,.studio-toolbar,.studio-feature,.studio-card,.contact-copy>p,.contact-copy>h2,.contact-meta>div,.form-card,footer .foot-top,footer .foot-bottom')];
+    var units=[...document.querySelectorAll('main section .sec-head > .mono,main section .sec-head h2,main section .sec-head .aside,.filter-row,.work-card,.ux-slider,.ux-chips,.ai-card,.acc-item,.skill-group>h3,.grid-cells .cell,.road-stage,h3.sub,.about-profile,.about-story,.about-principles>h3,.principle-feature,.principle-item,.value,.studio-toolbar,.studio-feature,.studio-card,.contact-copy>p,.contact-copy>h2,.contact-meta>div,.form-card,footer .foot-top,footer .foot-bottom')];
     var observer=new IntersectionObserver(function(entries){
       var delay=0;
       entries.forEach(function(entry){
